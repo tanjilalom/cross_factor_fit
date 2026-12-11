@@ -1,0 +1,176 @@
+[
+  {
+    "file": "Outfit-Thin.ttf",
+    "url": "https://fonts.gstatic.com/s/a/7862cd4b53431575b32ae6509a15cb714d274bde8088481d858a1795cd7b7c0e.ttf",
+    "sha256": "7862cd4b53431575b32ae6509a15cb714d274bde8088481d858a1795cd7b7c0e",
+    "bytes": 47520
+  },
+  {
+    "file": "Outfit-ExtraLight.ttf",
+    "url": "https://fonts.gstatic.com/s/a/ffb3337923f8f928ad02b0ed5170bc6d3f57595453b0e8fd2d822552c06fd9eb.ttf",
+    "sha256": "ffb3337923f8f928ad02b0ed5170bc6d3f57595453b0e8fd2d822552c06fd9eb",
+    "bytes": 47872
+  },
+  {
+    "file": "Outfit-Light.ttf",
+    "url": "https://fonts.gstatic.com/s/a/d50dc4a5ec5b238e67bd0ca121356315cec4f7bceaebb9cc68b3c7b88be34427.ttf",
+    "sha256": "d50dc4a5ec5b238e67bd0ca121356315cec4f7bceaebb9cc68b3c7b88be34427",
+    "bytes": 47792
+  },
+  {
+    "file": "Outfit-Regular.ttf",
+    "url": "https://fonts.gstatic.com/s/a/b667551a8e7d406c089cb2fdf754f2fddfb1dc256a33fcc06c690965c6b9d5d7.ttf",
+    "sha256": "b667551a8e7d406c089cb2fdf754f2fddfb1dc256a33fcc06c690965c6b9d5d7",
+    "bytes": 47820
+  },
+  {
+    "file": "Outfit-Medium.ttf",
+    "url": "https://fonts.gstatic.com/s/a/593c02128a0077461e58f5c86a2432a3894ad365c8302f13120fc17b2c4aad88.ttf",
+    "sha256": "593c02128a0077461e58f5c86a2432a3894ad365c8302f13120fc17b2c4aad88",
+    "bytes": 47776
+  },
+  {
+    "file": "Outfit-SemiBold.ttf",
+    "url": "https://fonts.gstatic.com/s/a/3b9c6753e282f674c8acfa64c24eba2057c1c123830595cba4e3adbf8c5e9f24.ttf",
+    "sha256": "3b9c6753e282f674c8acfa64c24eba2057c1c123830595cba4e3adbf8c5e9f24",
+    "bytes": 48432
+  },
+  {
+    "file": "Outfit-Bold.ttf",
+    "url": "https://fonts.gstatic.com/s/a/8d3a851bbdbcef9f4e7bbee2ffdb74271a80d745c40dbb68888e5759d5976477.ttf",
+    "sha256": "8d3a851bbdbcef9f4e7bbee2ffdb74271a80d745c40dbb68888e5759d5976477",
+    "bytes": 48316
+  },
+  {
+    "file": "Outfit-ExtraBold.ttf",
+    "url": "https://fonts.gstatic.com/s/a/95f91a67031e82a8ddcdbac44fcf4fff74e58f1e017f1759f90087390922f14a.ttf",
+    "sha256": "95f91a67031e82a8ddcdbac44fcf4fff74e58f1e017f1759f90087390922f14a",
+    "bytes": 48248
+  },
+  {
+    "file": "Outfit-Black.ttf",
+    "url": "https://fonts.gstatic.com/s/a/f1d36e271d33f7c75eca8ea0c0192635ae255c4b0d39fb5a49779f42a53bcdb7.ttf",
+    "sha256": "f1d36e271d33f7c75eca8ea0c0192635ae255c4b0d39fb5a49779f42a53bcdb7",
+    "bytes": 48300
+  },
+  {
+    "file": "BarlowCondensed-Thin.ttf",
+    "url": "https://fonts.gstatic.com/s/a/1dee1e0b2a0e92f8c159c64be477d5ce921ab414875dd2b27fddbd3225145e59.ttf",
+    "sha256": "1dee1e0b2a0e92f8c159c64be477d5ce921ab414875dd2b27fddbd3225145e59",
+    "bytes": 59116
+  },
+  {
+    "file": "BarlowCondensed-ThinItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/1d8a3427ca351ad43d44ebf56065be6dff6c6b8ca07e84f23fa6530382bdaf5a.ttf",
+    "sha256": "1d8a3427ca351ad43d44ebf56065be6dff6c6b8ca07e84f23fa6530382bdaf5a",
+    "bytes": 64192
+  },
+  {
+    "file": "BarlowCondensed-ExtraLight.ttf",
+    "url": "https://fonts.gstatic.com/s/a/653ee54fee2f8f7bb3767619199f793bb1535213047ec3f9692d9ede7a32b29f.ttf",
+    "sha256": "653ee54fee2f8f7bb3767619199f793bb1535213047ec3f9692d9ede7a32b29f",
+    "bytes": 59404
+  },
+  {
+    "file": "BarlowCondensed-ExtraLightItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/58c71ddcda8a2e87b56af7f0330cc38ed1fbcd2ad44e046e5e06fe0bc14fe38c.ttf",
+    "sha256": "58c71ddcda8a2e87b56af7f0330cc38ed1fbcd2ad44e046e5e06fe0bc14fe38c",
+    "bytes": 64148
+  },
+  {
+    "file": "BarlowCondensed-Light.ttf",
+    "url": "https://fonts.gstatic.com/s/a/b32c0a732bbc6b8548600c07f0613cbd907fc9e5a612172b769773a0f9a105f3.ttf",
+    "sha256": "b32c0a732bbc6b8548600c07f0613cbd907fc9e5a612172b769773a0f9a105f3",
+    "bytes": 59368
+  },
+  {
+    "file": "BarlowCondensed-LightItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/727434e82ca27aa74575ac071aa22dee19e53ef5fb9989d33afd8da08daea5b3.ttf",
+    "sha256": "727434e82ca27aa74575ac071aa22dee19e53ef5fb9989d33afd8da08daea5b3",
+    "bytes": 64076
+  },
+  {
+    "file": "BarlowCondensed-Regular.ttf",
+    "url": "https://fonts.gstatic.com/s/a/55945685c8354c029c443b9cb6ecede593e2b1d39b06af4252d539c4086153ea.ttf",
+    "sha256": "55945685c8354c029c443b9cb6ecede593e2b1d39b06af4252d539c4086153ea",
+    "bytes": 59388
+  },
+  {
+    "file": "BarlowCondensed-Italic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/ddfaa73e1fa79e3ca93f652e782cd76ef2258c173e9c9ce4b00866846ef99629.ttf",
+    "sha256": "ddfaa73e1fa79e3ca93f652e782cd76ef2258c173e9c9ce4b00866846ef99629",
+    "bytes": 64216
+  },
+  {
+    "file": "BarlowCondensed-Medium.ttf",
+    "url": "https://fonts.gstatic.com/s/a/50f9954bab84f7ccea0afe7cf13823533027b5efd0417a1387141e977b4efbe0.ttf",
+    "sha256": "50f9954bab84f7ccea0afe7cf13823533027b5efd0417a1387141e977b4efbe0",
+    "bytes": 59296
+  },
+  {
+    "file": "BarlowCondensed-MediumItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/1c6f759c51923225d37d188e0cfc338654bfea90558ebeb414a0902243db59f6.ttf",
+    "sha256": "1c6f759c51923225d37d188e0cfc338654bfea90558ebeb414a0902243db59f6",
+    "bytes": 63936
+  },
+  {
+    "file": "BarlowCondensed-SemiBold.ttf",
+    "url": "https://fonts.gstatic.com/s/a/ad2be76c190d3802305d220324830b70a75f10048dc13ec3586aabfc2a3fe9e7.ttf",
+    "sha256": "ad2be76c190d3802305d220324830b70a75f10048dc13ec3586aabfc2a3fe9e7",
+    "bytes": 61748
+  },
+  {
+    "file": "BarlowCondensed-SemiBoldItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/818f7627df56558c6af408c51cc3006542b5b3345d95bd68b00165106cdf57cc.ttf",
+    "sha256": "818f7627df56558c6af408c51cc3006542b5b3345d95bd68b00165106cdf57cc",
+    "bytes": 65044
+  },
+  {
+    "file": "BarlowCondensed-Bold.ttf",
+    "url": "https://fonts.gstatic.com/s/a/0b49c74d0e2ab43e60c2d626f3d773b479503b5b3ecc93dd53214ccef6fb96d8.ttf",
+    "sha256": "0b49c74d0e2ab43e60c2d626f3d773b479503b5b3ecc93dd53214ccef6fb96d8",
+    "bytes": 61656
+  },
+  {
+    "file": "BarlowCondensed-BoldItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/a9dab89ddf5e643d6ddeabbb4cee0529dd18d3765df25598494f0600b8bfd38a.ttf",
+    "sha256": "a9dab89ddf5e643d6ddeabbb4cee0529dd18d3765df25598494f0600b8bfd38a",
+    "bytes": 64824
+  },
+  {
+    "file": "BarlowCondensed-ExtraBold.ttf",
+    "url": "https://fonts.gstatic.com/s/a/541bda3b787018f37ad1188cb6a3ce1dec84e698b16b5e42f558ba31b684bacb.ttf",
+    "sha256": "541bda3b787018f37ad1188cb6a3ce1dec84e698b16b5e42f558ba31b684bacb",
+    "bytes": 61744
+  },
+  {
+    "file": "BarlowCondensed-ExtraBoldItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/87a22408de0b27c113ae7d6b5e5df3e32d15ba1a3144ad54825b602df6c6edfd.ttf",
+    "sha256": "87a22408de0b27c113ae7d6b5e5df3e32d15ba1a3144ad54825b602df6c6edfd",
+    "bytes": 64692
+  },
+  {
+    "file": "BarlowCondensed-Black.ttf",
+    "url": "https://fonts.gstatic.com/s/a/a8c8ee9c3537ef2e0630589f34fb63c05ca0709941d83c65ca3a9afe765017d0.ttf",
+    "sha256": "a8c8ee9c3537ef2e0630589f34fb63c05ca0709941d83c65ca3a9afe765017d0",
+    "bytes": 60364
+  },
+  {
+    "file": "BarlowCondensed-BlackItalic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/0011fea9ffaffb7d88568511ebfcb6fe446dbafd0b0461289db897e01fa5b5fc.ttf",
+    "sha256": "0011fea9ffaffb7d88568511ebfcb6fe446dbafd0b0461289db897e01fa5b5fc",
+    "bytes": 63364
+  },
+  {
+    "file": "Lora-Regular.ttf",
+    "url": "https://fonts.gstatic.com/s/a/cc8c87cfc6fdf4bbe9c7ad2b4b2eba51b05442ef756926874780d953e574ff26.ttf",
+    "sha256": "cc8c87cfc6fdf4bbe9c7ad2b4b2eba51b05442ef756926874780d953e574ff26",
+    "bytes": 132164
+  },
+  {
+    "file": "Lora-Italic.ttf",
+    "url": "https://fonts.gstatic.com/s/a/5e54c1ec9314b705984bd60b5539070b10a9d7a5fb70ecc62f3bc1c0a028d569.ttf",
+    "sha256": "5e54c1ec9314b705984bd60b5539070b10a9d7a5fb70ecc62f3bc1c0a028d569",
+    "bytes": 137304
+  }
+]

@@ -1,0 +1,94 @@
+CROSS FACTOR FIT - UI WORK CHECKPOINT
+Saved for later continuation.
+
+Continuation: 2026-11-02
+Re-read the live Figma Home (2219:14515) and Train (2219:19647) frames.
+Train: matched section-label typography, featured-card text, search height,
+category and difficulty spacing, difficulty indicators, workout-card corners,
+image corners and workout-label typography. Removed forced title line breaks
+so text wraps with the available width.
+Home: restored 12px card corners, muted borders and shadows, 8px button
+corners, and right-aligned the verse Share action with the reference's sizing.
+The verse reference can wrap on narrow screens to avoid overflow.
+Added a 320px Home Share regression test. All 16 app tests passed.
+The screenshot harness now renders blurred shadows instead of Flutter's
+solid test-shadow outlines and restores that setting during teardown.
+Flutter analysis and direct Dart analysis: no issues.
+Original font downloads were retried and remain blocked by network access.
+Geometry captures are still SUBSTITUTE-font previews, not visual approval.
+The side-by-side gallery continues to reference build/geometry_review/.
+
+Newly confirmed remaining differences
+- Home wellness-ring path animation from live Figma motion context:
+  node 2219:14549 reveals over 0-500ms with ease-out;
+  node 2219:14552 reveals over 499-999ms with ease-out;
+  both share a repeating 2000ms timeline. Current painter remains static.
+- Train search still uses the existing Material search icon; the exact
+  Figma search vector has not been downloaded. Final asset approval pending.
+- Original-font comparison across all 78 frames and real-device review
+  remain required. This continuation did not approve the remaining screens.
+
+Working restricted-environment verification setup (PowerShell)
+  $env:FLUTTER_SUPPRESS_ANALYTICS='true'
+  $env:DART_SUPPRESS_ANALYTICS='true'
+  $env:CI='true'
+  & G:/Android/flutter/bin/cache/dart-sdk/bin/dart.exe G:/Android/flutter/bin/cache/flutter_tools.snapshot test --no-pub
+Use the same launcher for analyze --no-pub and the capture harness below.
+Without these environment variables, analytics attempts to write outside
+the workspace and can prevent the Flutter command from running.
+
+User priority
+Finish the Flutter UI to visually match the supplied Figma design before
+integrating the backend developer's API or database.
+
+Figma
+https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY/Cross-Factor-Fit-V1.1?node-id=2005-6
+File key: YEVTwc67GHEjMch0oF5JkY
+Developer screens page: 2005:6
+
+Current state
+UI implementations exist for 78 design frames, represented by 79 preview states.
+This is NOT an approved same-to-same or pixel-perfect implementation.
+Original-font comparison and device visual review remain unfinished. Correct
+any remaining layout, spacing, typography, image crop and state differences
+found during that review. Do not infer visual completion from passing tests.
+Backend-dependent behavior remains local preview behavior.
+
+Start here when resuming
+1. Read UI_VISUAL_STATUS.txt and the repository's AGENTS.md instructions.
+2. Read tool/figma_screen_coverage.json for Figma-to-preview mappings.
+3. Obtain the original fonts with normal internet access:
+   powershell -ExecutionPolicy Bypass -File tool/fetch_design_fonts.ps1
+   It downloads Outfit, Barlow Condensed and Lora, verifies hashes and saves
+   licenses. The fonts are configured but assets/fonts currently has no TTFs.
+4. Run flutter test --no-pub tool/visual_capture_test.dart with original fonts.
+   Inspect build/visual_review/ against every Figma reference and fix differences.
+5. Review real device layouts and interactions, then run flutter analyze and
+   flutter test. Integrate APIs/database only when the user resumes that work.
+
+Saved review tools and artifacts
+tool/visual_capture_test.dart - screenshot harness for screens and states.
+tool/figma_screen_coverage.json - all 78 reference frame mappings.
+tool/figma_image_slots.json - original Figma bitmap assignments.
+tool/design_fonts.json - original font download manifest and checksums.
+build/ui_review/index.html - side-by-side reference/Flutter gallery.
+build/geometry_review/ - 79 captures using SUBSTITUTE fonts for geometry review.
+build/figma_reference/ - 78 original screenshots and design contexts.
+Build artifacts are regenerable and may be removed by flutter clean.
+
+Last verification
+Static analysis: no issues.
+App suite: 15 tests passed, including small-screen layout and navigation checks.
+Geometry capture harness: passed.
+These checks do not certify exact visual equivalence.
+
+Environment notes
+Shell network access blocked original font downloads in this session.
+The Flutter launcher had environment restrictions; checks used the cached Dart
+executable and flutter_tools.snapshot at G:/Android/flutter/bin/cache/.
+Run Flutter test processes sequentially because they share generated assets.
+No Git repository is available in this checkout; no commit was created.
+
+Earlier reports
+FIGMA_SCREEN_AUDIT.txt and FIGMA_IMPLEMENTATION_PLAN.md are historical context.
+Use UI_VISUAL_STATUS.txt and this checkpoint for the current completion status.

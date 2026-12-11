@@ -1,0 +1,57 @@
+CROSS FACTOR FIT — FIGMA UI VISUAL PASS
+
+Design: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY/Cross-Factor-Fit-V1.1?node-id=2005-6
+Scope: Flutter UI and local preview state. API/database integration is deferred.
+
+2026-11-02 continuation
+Corrected Train Workouts typography, search height, filter spacing, difficulty
+indicators, image and card corners, and natural title wrapping against live
+Figma context. Corrected Home card borders/shadows/corners, button corners,
+and the verse Share row. Added narrow-screen Share regression coverage.
+Latest app suite: 16 tests passed. Flutter and Dart analysis: no issues.
+Font downloads still fail; geometry previews still use substitute fonts.
+Live Figma also confirms a repeating 2-second reveal animation on the Home
+wellness rings. That animation and the exact Train search icon remain pending,
+along with original-font review and device-level approval across all screens.
+See RESUME_UI_WORK.txt for precise motion node IDs/timing and working commands.
+
+Coverage
+78 Figma frames are mapped to 79 preview states in tool/figma_screen_coverage.json.
+Includes authentication, six onboarding views, seven assessment steps, Home,
+Train, Fuel, Recover, Profile, notifications, subscription, locked views,
+workout setup/detail, nine coach phases, recovery tutorials/sessions and modals.
+
+Changes
+Applied Figma typography families (Outfit, Barlow Condensed, Lora), neutral
+colors, silver gradients, original vectors, illustration and image assignments.
+Rebuilt authentication and onboarding presentation, corrected navigation and
+shared headers, and aligned forms, cards, scanner, preference rows and session
+controls. Local selections and navigation support visualization before backend
+integration. No API/database integration was added for this visual pass.
+
+Validation
+Static analysis: no issues.
+App tests: 15 passed, including small-screen layouts and navigation.
+Geometry capture: passed; 79 captures cover all 78 reference frames.
+Capture log: build/visual_capture.log.
+Side-by-side gallery: build/ui_review/index.html.
+Figma source/reference captures: build/figma_reference/ (generated, not shipping).
+
+Remaining before exact visual approval
+The environment blocks font downloads. Original fonts are configured through
+Google Fonts, but they are not yet bundled in assets/fonts. Geometry captures
+use clearly labelled substitute fonts confined to test assets; these substitutes
+do not ship in the app. Text wrapping in those captures can differ from Figma.
+Run the following from the project root with normal internet access:
+  powershell -ExecutionPolicy Bypass -File tool/fetch_design_fonts.ps1
+Then rebuild the app. The helper verifies SHA-256 hashes and includes licenses.
+For captures with original fonts, run:
+  flutter test --no-pub tool/visual_capture_test.dart
+These original-font captures are written to build/visual_review/.
+Final typography and device-level visual review remain pending; this pass does
+not certify a pixel-perfect match. Backend-dependent actions remain previews.
+
+Normal local preview
+  flutter run -d <device-id>
+
+This file supersedes the initial FIGMA_SCREEN_AUDIT.txt for current UI status.

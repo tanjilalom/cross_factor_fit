@@ -1,0 +1,481 @@
+{
+  "fileKey": "YEVTwc67GHEjMch0oF5JkY",
+  "pageNode": "2005:6",
+  "uniqueDesignFrames": 78,
+  "previews": [
+    {
+      "preview": "rate_modal",
+      "figmaNode": "2221:21978",
+      "capture": "build/geometry_review/rate_modal.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "delete_modal",
+      "figmaNode": "2221:22000",
+      "capture": "build/geometry_review/delete_modal.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "sleep_modal",
+      "figmaNode": "2219:18814",
+      "capture": "build/geometry_review/sleep_modal.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "train_log",
+      "figmaNode": "2219:19803",
+      "capture": "build/geometry_review/train_log.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "challenge",
+      "figmaNode": "2219:19911",
+      "capture": "build/geometry_review/challenge.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "challenge_done",
+      "figmaNode": "2281:2071",
+      "capture": "build/geometry_review/challenge_done.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "notification_preferences",
+      "figmaNode": "2219:21447",
+      "capture": "build/geometry_review/notification_preferences.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "fuel_locked",
+      "figmaNode": "2219:15416",
+      "capture": "build/geometry_review/fuel_locked.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_locked",
+      "figmaNode": "2219:15028",
+      "capture": "build/geometry_review/recover_locked.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_evening",
+      "figmaNode": "2219:17275",
+      "capture": "build/geometry_review/recover_evening.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_mood",
+      "figmaNode": "2219:17275",
+      "capture": "build/geometry_review/recover_mood.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_mindful",
+      "figmaNode": "2219:17704",
+      "capture": "build/geometry_review/recover_mindful.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_mixer",
+      "figmaNode": "2219:18114",
+      "capture": "build/geometry_review/recover_mixer.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "meditation_active",
+      "figmaNode": "2219:18728",
+      "capture": "build/geometry_review/meditation_active.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "stress",
+      "figmaNode": "2219:18755",
+      "capture": "build/geometry_review/stress.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "stress_active",
+      "figmaNode": "2219:18787",
+      "capture": "build/geometry_review/stress_active.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "breathing_active",
+      "figmaNode": "2219:18909",
+      "capture": "build/geometry_review/breathing_active.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "splash",
+      "figmaNode": "2219:10291",
+      "capture": "build/geometry_review/splash.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "signup",
+      "figmaNode": "2219:13183",
+      "capture": "build/geometry_review/signup.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "login",
+      "figmaNode": "2219:13219",
+      "capture": "build/geometry_review/login.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "verify",
+      "figmaNode": "2219:13257",
+      "capture": "build/geometry_review/verify.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "reset",
+      "figmaNode": "2219:13289",
+      "capture": "build/geometry_review/reset.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "home",
+      "figmaNode": "2219:14515",
+      "capture": "build/geometry_review/home.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "train",
+      "figmaNode": "2219:19647",
+      "capture": "build/geometry_review/train.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "fuel",
+      "figmaNode": "2219:15794",
+      "capture": "build/geometry_review/fuel.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover",
+      "figmaNode": "2219:16865",
+      "capture": "build/geometry_review/recover.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "profile",
+      "figmaNode": "2221:22019",
+      "capture": "build/geometry_review/profile.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "notifications",
+      "figmaNode": "2219:21547",
+      "capture": "build/geometry_review/notifications.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "subscription",
+      "figmaNode": "2221:23099",
+      "capture": "build/geometry_review/subscription.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_setup",
+      "figmaNode": "2219:19559",
+      "capture": "build/geometry_review/coach_setup.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "train_locked",
+      "figmaNode": "2219:15277",
+      "capture": "build/geometry_review/train_locked.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "workout_detail",
+      "figmaNode": "2219:20011",
+      "capture": "build/geometry_review/workout_detail.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "workout_setup",
+      "figmaNode": "2219:20082",
+      "capture": "build/geometry_review/workout_setup.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "diet_update",
+      "figmaNode": "2219:16285",
+      "capture": "build/geometry_review/diet_update.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recipe",
+      "figmaNode": "2219:16369",
+      "capture": "build/geometry_review/recipe.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "food_search",
+      "figmaNode": "2219:16455",
+      "capture": "build/geometry_review/food_search.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "scanner",
+      "figmaNode": "2219:16675",
+      "capture": "build/geometry_review/scanner.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "meditation",
+      "figmaNode": "2219:18696",
+      "capture": "build/geometry_review/meditation.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "breathing",
+      "figmaNode": "2219:18870",
+      "capture": "build/geometry_review/breathing.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "profile_overview",
+      "figmaNode": "2221:22271",
+      "capture": "build/geometry_review/profile_overview.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "profile_form",
+      "figmaNode": "2221:22363",
+      "capture": "build/geometry_review/profile_form.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "macros",
+      "figmaNode": "2221:22422",
+      "capture": "build/geometry_review/macros.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "diet",
+      "figmaNode": "2221:22482",
+      "capture": "build/geometry_review/diet.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "religion",
+      "figmaNode": "2221:22535",
+      "capture": "build/geometry_review/religion.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "dislikes",
+      "figmaNode": "2221:22659",
+      "capture": "build/geometry_review/dislikes.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "medical",
+      "figmaNode": "2221:22728",
+      "capture": "build/geometry_review/medical.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "cuisines",
+      "figmaNode": "2221:22776",
+      "capture": "build/geometry_review/cuisines.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "cooking",
+      "figmaNode": "2221:22829",
+      "capture": "build/geometry_review/cooking.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "goals",
+      "figmaNode": "2221:22872",
+      "capture": "build/geometry_review/goals.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "weight",
+      "figmaNode": "2221:22967",
+      "capture": "build/geometry_review/weight.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "language",
+      "figmaNode": "2221:23020",
+      "capture": "build/geometry_review/language.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "password",
+      "figmaNode": "2221:23227",
+      "capture": "build/geometry_review/password.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_0",
+      "figmaNode": "2219:20287",
+      "capture": "build/geometry_review/coach_0.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_1",
+      "figmaNode": "2273:1943",
+      "capture": "build/geometry_review/coach_1.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_2",
+      "figmaNode": "2219:21314",
+      "capture": "build/geometry_review/coach_2.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_3",
+      "figmaNode": "2219:20379",
+      "capture": "build/geometry_review/coach_3.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_4",
+      "figmaNode": "2219:20765",
+      "capture": "build/geometry_review/coach_4.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_5",
+      "figmaNode": "2219:20575",
+      "capture": "build/geometry_review/coach_5.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_6",
+      "figmaNode": "2219:20469",
+      "capture": "build/geometry_review/coach_6.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_7",
+      "figmaNode": "2219:20668",
+      "capture": "build/geometry_review/coach_7.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "coach_8",
+      "figmaNode": "2219:20193",
+      "capture": "build/geometry_review/coach_8.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "onboarding_0",
+      "figmaNode": "2219:13953",
+      "capture": "build/geometry_review/onboarding_0.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "onboarding_1",
+      "figmaNode": "2219:13596",
+      "capture": "build/geometry_review/onboarding_1.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "onboarding_2",
+      "figmaNode": "2219:13635",
+      "capture": "build/geometry_review/onboarding_2.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "onboarding_3",
+      "figmaNode": "2219:13705",
+      "capture": "build/geometry_review/onboarding_3.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "onboarding_4",
+      "figmaNode": "2219:13759",
+      "capture": "build/geometry_review/onboarding_4.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "onboarding_5",
+      "figmaNode": "2219:13825",
+      "capture": "build/geometry_review/onboarding_5.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_0",
+      "figmaNode": "2219:13318",
+      "capture": "build/geometry_review/questionnaire_0.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_1",
+      "figmaNode": "2219:13365",
+      "capture": "build/geometry_review/questionnaire_1.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_2",
+      "figmaNode": "2219:13419",
+      "capture": "build/geometry_review/questionnaire_2.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_3",
+      "figmaNode": "2273:1744",
+      "capture": "build/geometry_review/questionnaire_3.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_4",
+      "figmaNode": "2219:13468",
+      "capture": "build/geometry_review/questionnaire_4.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_5",
+      "figmaNode": "2219:13523",
+      "capture": "build/geometry_review/questionnaire_5.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "questionnaire_6",
+      "figmaNode": "2219:13561",
+      "capture": "build/geometry_review/questionnaire_6.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_tutorial_0",
+      "figmaNode": "2219:18543",
+      "capture": "build/geometry_review/recover_tutorial_0.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_tutorial_1",
+      "figmaNode": "2219:18572",
+      "capture": "build/geometry_review/recover_tutorial_1.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_tutorial_2",
+      "figmaNode": "2219:18603",
+      "capture": "build/geometry_review/recover_tutorial_2.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_tutorial_3",
+      "figmaNode": "2219:18634",
+      "capture": "build/geometry_review/recover_tutorial_3.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    },
+    {
+      "preview": "recover_tutorial_4",
+      "figmaNode": "2219:18665",
+      "capture": "build/geometry_review/recover_tutorial_4.png",
+      "verification": "Geometry preview; original-font visual approval pending"
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+[
+  {
+    "nodeId": "2250:1745",
+    "name": "Cross Factor Gothic Emblem 1",
+    "width": 245,
+    "height": 98.98990631103516,
+    "images": [
+      {
+        "hash": "e46760f52868885b1fc3b2e350864dcc6b9f50ca",
+        "asset": "assets/images/figma/img_e46760f52868.png",
+        "scaleMode": "CROP",
+        "transform": [
+          [
+            1,
+            0,
+            -0.0025252525229007006
+          ],
+          [
+            0,
+            0.6046810150146484,
+            0.2505691349506378
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:13446",
+    "name": "Text",
+    "width": 56,
+    "height": 56,
+    "images": [
+      {
+        "hash": "dcf2a2eccbca8abe789a982bffb08d27e1c8c5db",
+        "asset": "assets/images/figma/img_dcf2a2eccbca.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:13453",
+    "name": "Text",
+    "width": 56,
+    "height": 56,
+    "images": [
+      {
+        "hash": "f03e80122854afd544a85098a42c6ddb1bf0f8db",
+        "asset": "assets/images/figma/img_f03e80122854.png",
+        "scaleMode": "CROP",
+        "transform": [
+          [
+            0.6549295783042908,
+            0,
+            0.20544327795505524
+          ],
+          [
+            0,
+            1,
+            -0.0011082309065386653
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:13461",
+    "name": "Text",
+    "width": 56,
+    "height": 56,
+    "images": [
+      {
+        "hash": "2ec3bc9c28622ad28a42e6654ba0133aff66b0de",
+        "asset": "assets/images/figma/img_2ec3bc9c2862.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:13615",
+    "name": "Image (🍽 Dinner)",
+    "width": 326.923095703125,
+    "height": 219.23077392578125,
+    "images": [
+      {
+        "hash": "2fbeb412b79b1a4c8fc1e00958fb404889341061",
+        "asset": "assets/images/figma/img_2fbeb412b79b.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:13726",
+    "name": "Image (Salad being scanned)",
+    "width": 243.26922607421875,
+    "height": 401.9230651855469,
+    "images": [
+      {
+        "hash": "33cfb093eb72f35211a281f2247a18118fc9076e",
+        "asset": "assets/images/figma/img_33cfb093eb72.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:13776",
+    "name": "Image (meal)",
+    "width": 328.8461608886719,
+    "height": 317.30767822265625,
+    "images": [
+      {
+        "hash": "33cfb093eb72f35211a281f2247a18118fc9076e",
+        "asset": "assets/images/figma/img_33cfb093eb72.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:16696",
+    "name": "Container",
+    "width": 327,
+    "height": 327,
+    "images": [
+      {
+        "hash": "540b0aadccee50a846e17846dc50991e9dd3089d",
+        "asset": "assets/images/figma/img_540b0aadccee.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19690",
+    "name": "Image",
+    "width": 96,
+    "height": 76,
+    "images": [
+      {
+        "hash": "9906fb94de604925db49d319bbc58b507658d139",
+        "asset": "assets/images/figma/img_9906fb94de60.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19752",
+    "name": "Image",
+    "width": 63.991878509521484,
+    "height": 63.991878509521484,
+    "images": [
+      {
+        "hash": "9906fb94de604925db49d319bbc58b507658d139",
+        "asset": "assets/images/figma/img_9906fb94de60.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19762",
+    "name": "Image",
+    "width": 63.991878509521484,
+    "height": 63.991878509521484,
+    "images": [
+      {
+        "hash": "c2a096977631c4a27af54625ef4094e8472bcac0",
+        "asset": "assets/images/figma/img_c2a096977631.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19772",
+    "name": "Image",
+    "width": 63.991878509521484,
+    "height": 63.991878509521484,
+    "images": [
+      {
+        "hash": "5a4b304e10d00e882311546bb58b697ff4d3d1b3",
+        "asset": "assets/images/figma/img_5a4b304e10d0.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19782",
+    "name": "Image",
+    "width": 63.991878509521484,
+    "height": 63.991878509521484,
+    "images": [
+      {
+        "hash": "4ed9b797cba02c020dcb6fe8dbaf1044705fed18",
+        "asset": "assets/images/figma/img_4ed9b797cba0.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19792",
+    "name": "Image",
+    "width": 63.991878509521484,
+    "height": 63.991878509521484,
+    "images": [
+      {
+        "hash": "e039f934bd451386e2786504481769b6810c889f",
+        "asset": "assets/images/figma/img_e039f934bd45.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:19969",
+    "name": "Image",
+    "width": 55.99073028564453,
+    "height": 55.99073028564453,
+    "images": [
+      {
+        "hash": "4ed9b797cba02c020dcb6fe8dbaf1044705fed18",
+        "asset": "assets/images/figma/img_4ed9b797cba0.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20036",
+    "name": "Image",
+    "width": 327,
+    "height": 319.9940185546875,
+    "images": [
+      {
+        "hash": "9906fb94de604925db49d319bbc58b507658d139",
+        "asset": "assets/images/figma/img_9906fb94de60.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20104",
+    "name": "Image",
+    "width": 63.991878509521484,
+    "height": 63.991878509521484,
+    "images": [
+      {
+        "hash": "9906fb94de604925db49d319bbc58b507658d139",
+        "asset": "assets/images/figma/img_9906fb94de60.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20349",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "9906fb94de604925db49d319bbc58b507658d139",
+        "asset": "assets/images/figma/img_9906fb94de60.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20440",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "c0363e02c39227e6b0e022e0e28d06b8fa73b00b",
+        "asset": "assets/images/figma/img_c0363e02c392.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20531",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "c0363e02c39227e6b0e022e0e28d06b8fa73b00b",
+        "asset": "assets/images/figma/img_c0363e02c392.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20637",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "c0363e02c39227e6b0e022e0e28d06b8fa73b00b",
+        "asset": "assets/images/figma/img_c0363e02c392.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20730",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "c0363e02c39227e6b0e022e0e28d06b8fa73b00b",
+        "asset": "assets/images/figma/img_c0363e02c392.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:20826",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "c0363e02c39227e6b0e022e0e28d06b8fa73b00b",
+        "asset": "assets/images/figma/img_c0363e02c392.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2219:21376",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "c0363e02c39227e6b0e022e0e28d06b8fa73b00b",
+        "asset": "assets/images/figma/img_c0363e02c392.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2221:22293",
+    "name": "Button",
+    "width": 111.998779296875,
+    "height": 111.998779296875,
+    "images": [
+      {
+        "hash": "45c1daf20aeca8bccfc2c8144e2a06140337f970",
+        "asset": "assets/images/figma/img_45c1daf20aec.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "nodeId": "2273:1997",
+    "name": "Image",
+    "width": 326,
+    "height": 465,
+    "images": [
+      {
+        "hash": "9906fb94de604925db49d319bbc58b507658d139",
+        "asset": "assets/images/figma/img_9906fb94de60.png",
+        "scaleMode": "FILL",
+        "transform": [
+          [
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0
+          ]
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,574 @@
+Cross Factor Fit - Figma implementation coverage audit
+Date: 2026-10-31
+Design: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY/Cross-Factor-Fit-V1.1?node-id=2005-6
+Page: Final Screens for developers (2005:6)
+
+RESULT
+All 78 top-level screen/state/modal frames have Flutter UI counterparts.
+No whole-screen UI omission was identified on the linked developer page.
+This is UI coverage, not confirmation that all features are finished.
+Several screens are prototypes or have missing save/service behavior.
+
+COUNTING
+The live page contains 81 top-level entries: 78 screen/state/modal frames,
+one designer-note section, one plus icon instance and one stepper helper.
+The existing 82-row tracker also lists the nested logo asset (2333:1790).
+Many frames share a Flutter route and are displayed as tabs, phases or modals.
+
+SCOPE AND LIMITS
+Compared live page hierarchy and text, all tracker mappings, Flutter routes,
+relevant state and action handlers, and existing widget tests.
+Fetched full design context and screenshot for Train Workouts (2219:19647).
+Did not render and visually compare every Flutter frame against Figma.
+Exact colors, fonts, spacing, asset slots and pixel-level fidelity remain unverified.
+Other Figma pages are outside this linked developer-page audit.
+Source comments saying "matches 1:1" are not evidence of visual verification.
+No application source was changed in this audit.
+
+COVERAGE BY GROUP
+Splash/onboarding/auth/assessment: 18 frames, UI present.
+Home/notifications: 3 frames, UI present.
+Train/coach/locked: 17 frames, UI present.
+Fuel/locked: 6 frames, UI present.
+Recover/tutorial/sessions/sleep/locked: 17 frames, UI present.
+Profile/settings/subscription/modals: 17 frames, UI present.
+
+PRIORITY GAPS
+1. Auth: login navigates straight to Home, signup does not create an account,
+   OTP accepts any six digits, reset claims email sent without sending it.
+   Evidence: login_screen.dart:_onLogin; sign_up_screen.dart:_onVerifyNow;
+   verify_email_screen.dart:_onCreateAccount; reset_password_screen.dart:_onSendLink.
+2. Data: weight, sleep, goals, diet-plan and several preference Save actions
+   dismiss or navigate without saving the selected values.
+   Database tables are defined, but AppDatabase is a skeleton and has no UI callers.
+   Evidence: lib/core/database/app_database.dart; per-screen notes below.
+3. Workout: coach phases are previews with fixed numbers. Setup options are not
+   passed into the active coach. No camera tracking, running workout clock,
+   integrated voice playback or durable session log.
+   Evidence: active_coach_screen.dart:_nextPhase/_buildPhaseCenterOverlay;
+   workout_setup_screen.dart:Begin; app_router.dart:active-coach builder.
+4. Nutrition: scanner capture/flash/gallery report unavailable; food selection
+   does not add a log; Update Diet Plan only closes the screen.
+5. Recovery: breathing and meditation clocks work, but soundscape UI is not
+   wired to AudioPlayerService. No packaged audio files were found.
+   Sleep Save dismisses the modal without returning/storing the entry.
+6. Billing: subscribe and restore report unavailable; locked Fuel/Recover views
+   use local toggles rather than purchase entitlements.
+7. Account/settings: language choice does not translate the app; delete only
+   navigates to splash; logout only navigates to login; rate Submit dismisses.
+8. Dashboard/analytics/notifications: substantial fixed sample data; no persistent
+   activity pipeline or real reminder delivery.
+
+VALIDATION
+Existing Flutter test suite: 15 passed (rerun during this audit).
+Includes route/layout checks at 320x568 and 390x844 and interaction tests.
+Tests cover six onboarding slides, seven assessment pages, nine coach variants,
+Train tabs, locked Fuel/Recover, notification preferences, profile edits,
+macro sliders, recovery reflection and breathing/meditation timers.
+Passing tests establish tested layout/interaction behavior, not full functionality.
+Dart analysis: passed, no issues found (rerun during this audit).
+
+SCREEN-BY-SCREEN CHECKLIST
+UI PRESENT means the corresponding widget/variant exists.
+PARTIAL notes identify missing behavior; they are not a pixel-fidelity grade.
+Paths are relative to the repository root. Numbers retain tracker numbering.
+
+[1] Splash | 2219:10291
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-10291
+Source: lib/features/onboarding/presentation/screens/splash_screen.dart
+UI: PRESENT
+Audit: UI + navigation present. Language picker changes selection only; app translation is absent.
+
+[2] Cross Factor Gothic Emblem 1 | 2333:1790
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2333-1790
+Source: lib/core/widgets/cross_factor_logo.dart
+UI: PRESENT
+Audit: Local emblem asset and shared logo widget present; exact rendered geometry unverified.
+
+[3] Onboarding (1) | 2219:13596
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13596
+Source: lib/features/onboarding/presentation/widgets/onboarding_step2_view.dart
+UI: PRESENT
+Audit: Onboarding preview UI + flow present; illustrated meal/scan/generation values are demonstration content.
+
+[4] Onboarding (2) | 2219:13635
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13635
+Source: lib/features/onboarding/presentation/widgets/onboarding_step3_view.dart
+UI: PRESENT
+Audit: Onboarding preview UI + flow present; illustrated meal/scan/generation values are demonstration content.
+
+[5] Onboarding (3) | 2219:13705
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13705
+Source: lib/features/onboarding/presentation/widgets/onboarding_step4_view.dart
+UI: PRESENT
+Audit: Onboarding preview UI + flow present; illustrated meal/scan/generation values are demonstration content.
+
+[6] Onboarding (4) | 2219:13759
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13759
+Source: lib/features/onboarding/presentation/widgets/onboarding_step_scanned_view.dart
+UI: PRESENT
+Audit: Onboarding preview UI + flow present; illustrated meal/scan/generation values are demonstration content.
+
+[7] Onboarding (5) | 2219:13825
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13825
+Source: lib/features/onboarding/presentation/widgets/onboarding_step5_view.dart
+UI: PRESENT
+Audit: Onboarding preview UI + flow present; illustrated meal/scan/generation values are demonstration content.
+
+[8] Onboarding (6) | 2219:13953
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13953
+Source: lib/features/onboarding/presentation/widgets/onboarding_step1_view.dart
+UI: PRESENT
+Audit: Onboarding preview UI + flow present; illustrated meal/scan/generation values are demonstration content.
+
+[9] Create account (Sign up) | 2219:13183
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13183
+Source: lib/features/auth/presentation/screens/sign_up_screen.dart
+UI: PRESENT
+Audit: PARTIAL: validates input and opens verification; no account creation or OTP delivery.
+
+[10] Create account (Log in) | 2219:13219
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13219
+Source: lib/features/auth/presentation/screens/login_screen.dart
+UI: PRESENT
+Audit: PARTIAL: validates input then goes directly to /home; no authentication request.
+
+[11] Create account (Verify) | 2219:13257
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13257
+Source: lib/features/auth/presentation/screens/verify_email_screen.dart
+UI: PRESENT
+Audit: PARTIAL: any six digits open assessment; resend resets a local timer without server verification/delivery.
+
+[12] Create account (Reset) | 2219:13289
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13289
+Source: lib/features/auth/presentation/screens/reset_password_screen.dart
+UI: PRESENT
+Audit: PARTIAL: displays 'Password reset link sent' and starts timer; no email service call.
+
+[13] Assessment (1/6 About you) | 2219:13318
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13318
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step1_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[14] Assessment (2/6 Body) | 2219:13365
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13365
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step2_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[15] Assessment (3/6 Activity) | 2219:13419
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13419
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step3_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[16] Assessment (Equipment) | 2273:1744
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2273-1744
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step_equipment_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[17] Assessment (4/6 Goals) | 2219:13468
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13468
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step4_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[18] Assessment (5/6 Nutrition) | 2219:13523
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13523
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step5_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[19] Assessment (6/6 Disclaimer) | 2219:13561
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-13561
+Source: lib/features/onboarding/presentation/widgets/questionnaire_step6_view.dart
+UI: PRESENT
+Audit: PARTIAL: assessment step and local input/selection exist; completing QuestionnaireScreen goes to Home without saving answers or generating a personalized plan.
+
+[20] Home | 2219:14515
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-14515
+Source: lib/features/home/presentation/screens/home_screen.dart
+UI: PRESENT
+Audit: PARTIAL: dashboard UI, water controls and links exist; metrics, date, greeting and much history are sample data.
+
+[58] Notification preferences | 2219:21447
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-21447
+Source: lib/features/notifications/presentation/screens/notifications_screen.dart
+UI: PRESENT
+Audit: PARTIAL: inbox filters/dismiss and preference toggles exist in local widget state; sample notifications; no delivery/scheduling integration.
+
+[59] Notification inbox | 2219:21547
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-21547
+Source: lib/features/notifications/presentation/screens/notifications_screen.dart
+UI: PRESENT
+Audit: PARTIAL: inbox filters/dismiss and preference toggles exist in local widget state; sample notifications; no delivery/scheduling integration.
+
+[21] Ai Voice Coach (Onboarding/Setup) | 2219:19559
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-19559
+Source: lib/features/train/presentation/screens/ai_coach_setup_screen.dart
+UI: PRESENT
+Audit: PARTIAL: form controls exist; Save profile only navigates away, without saving or generating a plan.
+
+[22] Ai Voice Coach (Tab 1) | 2219:19647
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-19647
+Source: lib/features/train/presentation/screens/train_screen.dart
+UI: PRESENT
+Audit: PARTIAL: Workouts/Log/Challenges and completed-streak views exist. Search moves has no filtering callback; category/difficulty selections only restyle controls. Cards open a shared fixed workout detail; logs are samples; challenge completion is a local toggle.
+
+[23] Train - Log | 2219:19803
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-19803
+Source: lib/features/train/presentation/screens/train_screen.dart
+UI: PRESENT
+Audit: PARTIAL: Workouts/Log/Challenges and completed-streak views exist. Search moves has no filtering callback; category/difficulty selections only restyle controls. Cards open a shared fixed workout detail; logs are samples; challenge completion is a local toggle.
+
+[24] Train - active challenge | 2219:19911
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-19911
+Source: lib/features/train/presentation/screens/train_screen.dart
+UI: PRESENT
+Audit: PARTIAL: Workouts/Log/Challenges and completed-streak views exist. Search moves has no filtering callback; category/difficulty selections only restyle controls. Cards open a shared fixed workout detail; logs are samples; challenge completion is a local toggle.
+
+[25] Train - completed 7-day streak | 2281:2071
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2281-2071
+Source: lib/features/train/presentation/screens/train_screen.dart
+UI: PRESENT
+Audit: PARTIAL: Workouts/Log/Challenges and completed-streak views exist. Search moves has no filtering callback; category/difficulty selections only restyle controls. Cards open a shared fixed workout detail; logs are samples; challenge completion is a local toggle.
+
+[26] Assessment (Move Detail) | 2219:20011
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20011
+Source: lib/features/train/presentation/screens/workout_detail_screen.dart
+UI: PRESENT
+Audit: UI + setup navigation present; fixed squat detail rather than selected workout data.
+
+[27] Assessment (Set/Rep Config) | 2219:20082
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20082
+Source: lib/features/train/presentation/screens/workout_setup_screen.dart
+UI: PRESENT
+Audit: PARTIAL: steppers/options work locally; Begin opens /train/active-coach without passing configured sets/reps/rest/moves.
+
+[28] Coach - manual weight and equipment (phase 8) | 2219:20193
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20193
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[29] Coach - paused gym view (phase 1) | 2273:1943
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2273-1943
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[30] Coach - get ready, gym (phase 0) | 2219:20287
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20287
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[31] Coach - active reps (phase 3) | 2219:20379
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20379
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[32] Coach - rest countdown (phase 6) | 2219:20469
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20469
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[33] Coach - get ready, anatomy (phase 2) | 2219:21314
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-21314
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[34] Coach - set complete (phase 5) | 2219:20575
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20575
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[35] Coach - up next move (phase 7) | 2219:20668
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20668
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[36] Coach - timed exercise ring (phase 4; not a workout summary) | 2219:20765
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-20765
+Source: lib/features/train/presentation/screens/active_coach_screen.dart
+UI: PRESENT
+Audit: PARTIAL: all nine variants exist via phases 0..8; controls manually switch phases. Fixed rep/time/rest values; no exercise tracking, running workout clock, voice playback or persisted workout log.
+
+[61] Voice coach locked | 2219:15277
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-15277
+Source: lib/features/train/presentation/screens/train_locked_view.dart
+UI: PRESENT
+Audit: Locked UI + paywall link present; no subscription entitlement enforcement.
+
+[37] Food | 2219:15794
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-15794
+Source: lib/features/fuel/presentation/screens/fuel_screen.dart
+UI: PRESENT
+Audit: PARTIAL: dashboard, selection controls and navigation exist; nutrition/meal metrics are examples; local water/meal selections; Pro toggles a preview lock.
+
+[38] Assessment (Update Diet Plan) | 2219:16285
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-16285
+Source: lib/features/fuel/presentation/screens/update_diet_plan_screen.dart
+UI: PRESENT
+Audit: PARTIAL: input UI exists; Update only pops the route, without saving/recalculating the plan.
+
+[39] Assessment (Recipe Detail) | 2219:16369
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-16369
+Source: lib/features/fuel/presentation/screens/recipe_detail_screen.dart
+UI: PRESENT
+Audit: Fixed recipe and instructions present; Done only pops route.
+
+[40] Assessment (Search Food) | 2219:16455
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-16455
+Source: lib/features/fuel/presentation/screens/search_food_screen.dart
+UI: PRESENT
+Audit: PARTIAL: searches local static food list; choosing an item just pops route, without adding a food log.
+
+[41] Assessment (Food Scanner) | 2219:16675
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-16675
+Source: lib/features/fuel/presentation/screens/food_scanner_screen.dart
+UI: PRESENT
+Audit: PARTIAL: scanner layout + manual-search link present; capture/flash/gallery actions report scanning unavailable; no live camera or recognition.
+
+[62] Food locked | 2219:15416
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-15416
+Source: lib/features/fuel/presentation/screens/fuel_locked_view.dart
+UI: PRESENT
+Audit: Locked UI + paywall link present; parent lock is a local preview toggle.
+
+[42] Recovery (1) | 2219:16865
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-16865
+Source: lib/features/recover/presentation/screens/recover_screen.dart
+UI: PRESENT
+Audit: PARTIAL: four variants, ritual/chart tabs, mood and sound selections, and session links exist. Reflection retained in widget state. Scores/charts are examples. Sound mixer only changes UI; no audio player integration.
+
+[43] Recovery (2) | 2219:17275
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-17275
+Source: lib/features/recover/presentation/screens/recover_screen.dart
+UI: PRESENT
+Audit: PARTIAL: four variants, ritual/chart tabs, mood and sound selections, and session links exist. Reflection retained in widget state. Scores/charts are examples. Sound mixer only changes UI; no audio player integration.
+
+[44] Recovery (3) | 2219:17704
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-17704
+Source: lib/features/recover/presentation/screens/recover_screen.dart
+UI: PRESENT
+Audit: PARTIAL: four variants, ritual/chart tabs, mood and sound selections, and session links exist. Reflection retained in widget state. Scores/charts are examples. Sound mixer only changes UI; no audio player integration.
+
+[45] Recovery (4) | 2219:18114
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18114
+Source: lib/features/recover/presentation/screens/recover_screen.dart
+UI: PRESENT
+Audit: PARTIAL: four variants, ritual/chart tabs, mood and sound selections, and session links exist. Reflection retained in widget state. Scores/charts are examples. Sound mixer only changes UI; no audio player integration.
+
+[46] Tutorial (Step 1/5) | 2219:18543
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18543
+Source: lib/features/recover/presentation/screens/recovery_tutorial_screen.dart
+UI: PRESENT
+Audit: Five tutorial pages and navigation present; visual fidelity unverified.
+
+[47] Tutorial (Step 2/5) | 2219:18572
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18572
+Source: lib/features/recover/presentation/screens/recovery_tutorial_screen.dart
+UI: PRESENT
+Audit: Five tutorial pages and navigation present; visual fidelity unverified.
+
+[48] Tutorial (Step 3/5) | 2219:18603
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18603
+Source: lib/features/recover/presentation/screens/recovery_tutorial_screen.dart
+UI: PRESENT
+Audit: Five tutorial pages and navigation present; visual fidelity unverified.
+
+[49] Tutorial (Step 4/5) | 2219:18634
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18634
+Source: lib/features/recover/presentation/screens/recovery_tutorial_screen.dart
+UI: PRESENT
+Audit: Five tutorial pages and navigation present; visual fidelity unverified.
+
+[50] Tutorial (Step 5/5) | 2219:18665
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18665
+Source: lib/features/recover/presentation/screens/recovery_tutorial_screen.dart
+UI: PRESENT
+Audit: Five tutorial pages and navigation present; visual fidelity unverified.
+
+[51] MedSession (Focus Start) | 2219:18696
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18696
+Source: lib/features/recover/presentation/screens/meditation_session_screen.dart
+UI: PRESENT
+Audit: Countdown, pause/resume/reset and completion work; Focus/Stress variants supported. Guided/audio playback and persistent session history absent.
+
+[52] MedSession (Focus Active) | 2219:18728
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18728
+Source: lib/features/recover/presentation/screens/meditation_session_screen.dart
+UI: PRESENT
+Audit: Countdown, pause/resume/reset and completion work; Focus/Stress variants supported. Guided/audio playback and persistent session history absent.
+
+[53] MedSession (Stress Active) | 2219:18787
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18787
+Source: lib/features/recover/presentation/screens/meditation_session_screen.dart
+UI: PRESENT
+Audit: Countdown, pause/resume/reset and completion work; Focus/Stress variants supported. Guided/audio playback and persistent session history absent.
+
+[54] MedSession (Stress Start) | 2219:18755
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18755
+Source: lib/features/recover/presentation/screens/meditation_session_screen.dart
+UI: PRESENT
+Audit: Countdown, pause/resume/reset and completion work; Focus/Stress variants supported. Guided/audio playback and persistent session history absent.
+
+[55] BreathSession (Ready) | 2219:18870
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18870
+Source: lib/features/recover/presentation/screens/breathing_session_screen.dart
+UI: PRESENT
+Audit: Breathing clock, phase changes and pause work; persistent mindful minutes/history and audio integration absent.
+
+[56] BreathSession (Active) | 2219:18909
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18909
+Source: lib/features/recover/presentation/screens/breathing_session_screen.dart
+UI: PRESENT
+Audit: Breathing clock, phase changes and pause work; persistent mindful minutes/history and audio integration absent.
+
+[57] Container (Sleep Log) | 2219:18814
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-18814
+Source: lib/features/recover/presentation/widgets/sleep_log_modal.dart
+UI: PRESENT
+Audit: PARTIAL: hours/time/quality controls exist; Save sleep only dismisses the modal and discards the entry.
+
+[60] Recovery locked | 2219:15028
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2219-15028
+Source: lib/features/recover/presentation/screens/recover_locked_view.dart
+UI: PRESENT
+Audit: Locked UI + paywall link present; parent lock is a local preview toggle.
+
+[63] Profile | 2221:22019
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22019
+Source: lib/features/profile/presentation/screens/profile_screen.dart
+UI: PRESENT
+Audit: PARTIAL: profile overview, settings links and modals present; mixed sample and session profile data. Logout only navigates to login.
+
+[64] Assessment (Profile Overview) | 2221:22271
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22271
+Source: lib/features/profile/presentation/screens/profile_edit_overview_screen.dart
+UI: PRESENT
+Audit: Overview + edit navigation present; profile provider updates during session; several progress statistics remain examples.
+
+[65] Assessment (Profile Edit Form) | 2221:22363
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22363
+Source: lib/features/profile/presentation/screens/profile_edit_form_screen.dart
+UI: PRESENT
+Audit: Validation and shared profile update work during current ProviderContainer lifetime; no durable save or target recalculation. DOB/weight fields extend the Figma age/height form.
+
+[66] Assessment (Macro Targets) | 2221:22422
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22422
+Source: lib/features/profile/presentation/screens/macro_targets_screen.dart
+UI: PRESENT
+Audit: Sliders maintain a 100% total and share split during current session; no durable persistence/nutrition-plan integration.
+
+[67] Assessment (Diet Preference) | 2221:22482
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22482
+Source: lib/features/profile/presentation/screens/diet_preference_screen.dart
+UI: PRESENT
+Audit: PARTIAL: selection only updates local widget state; reopening screen resets it; no profile/meal-plan integration.
+
+[68] Assessment (Religion & Allergies) | 2221:22535
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22535
+Source: lib/features/profile/presentation/screens/religion_allergies_screen.dart
+UI: PRESENT
+Audit: PARTIAL: selection UI works locally; Save pops route without updating shared profile or meal plan.
+
+[69] Assessment (Dislikes) | 2221:22659
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22659
+Source: lib/features/profile/presentation/screens/dislikes_screen.dart
+UI: PRESENT
+Audit: PARTIAL: chips/text input exist; Save pops route without updating shared profile or meal plan.
+
+[70] Assessment (Medical Restrictions) | 2221:22728
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22728
+Source: lib/features/profile/presentation/screens/medical_restrictions_screen.dart
+UI: PRESENT
+Audit: PARTIAL: selection only updates local widget state; no profile/plan integration.
+
+[71] Assessment (Favorite Cuisines) | 2221:22776
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22776
+Source: lib/features/profile/presentation/screens/favorite_cuisines_screen.dart
+UI: PRESENT
+Audit: PARTIAL: selection only updates local widget state; no profile/plan integration.
+
+[72] Assessment (Cooking Skills) | 2221:22829
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22829
+Source: lib/features/profile/presentation/screens/cooking_skills_screen.dart
+UI: PRESENT
+Audit: PARTIAL: selection only updates local widget state; no profile/plan integration.
+
+[73] Assessment (Goals & Milestones) | 2221:22872
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22872
+Source: lib/features/profile/presentation/screens/profile_goals_screen.dart
+UI: PRESENT
+Audit: PARTIAL: target stepper/presets work locally; progress/milestones are examples; Save only pops route.
+
+[74] Assessment (Log Weight) | 2221:22967
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22967
+Source: lib/features/profile/presentation/screens/log_weight_screen.dart
+UI: PRESENT
+Audit: PARTIAL: stepper/quick adjustments work; Save only pops route; no weight log or profile/chart update.
+
+[75] Assessment (Language) | 2221:23020
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-23020
+Source: lib/features/profile/presentation/screens/language_screen.dart
+UI: PRESENT
+Audit: PARTIAL: local radio selection only; no locale update, translations or persisted choice.
+
+[76] Assessment (Go Premium) | 2221:23099
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-23099
+Source: lib/features/subscription/presentation/screens/subscription_screen.dart
+UI: PRESENT
+Audit: PARTIAL: plan selection and subscribe/restore buttons exist; both actions report billing unavailable; no purchase/restore/entitlements.
+
+[77] Assessment (Change Password) | 2221:23227
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-23227
+Source: lib/features/profile/presentation/screens/change_password_screen.dart
+UI: PRESENT
+Audit: PARTIAL: validation/visibility work; valid submit reports password update unavailable.
+
+[78] Modal (Enjoying the app?) | 2221:21978
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-21978
+Source: lib/features/profile/presentation/widgets/rate_app_modal.dart
+UI: PRESENT
+Audit: PARTIAL: stars selectable; Submit only dismisses modal; no rating/store/feedback submission.
+
+[79] Modal (Confirm deletion?) | 2221:22000
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-22000
+Source: lib/features/profile/presentation/widgets/confirm_deletion_modal.dart
+UI: PRESENT
+Audit: PARTIAL: confirmation exists; Yes, delete dismisses modal and navigates to splash without deleting account/data.
+
+[80] Important | 2221:23793
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2221-23793
+Source: Applied globally
+UI: PRESENT (supporting entry)
+Audit: Designer notes request minimum 50px top, 26px bottom and 12px margins. Shared safe-area widgets exist; per-frame spacing compliance is unverified.
+
+[81] li:plus | 2273:1848
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2273-1848
+Source: Built-in icon
+UI: PRESENT (supporting entry)
+Audit: Helper icon; Flutter built-in icon counterpart exists. Not a standalone screen.
+
+[82] Container | 2288:2402
+Figma: https://www.figma.com/design/YEVTwc67GHEjMch0oF5JkY?node-id=2288-2402
+Source: Built-in widget
+UI: PRESENT (supporting entry)
+Audit: Stepper counterpart exists in setup/manual controls. Not a standalone screen.
+
+TRACKER CORRECTIONS
+The existing tracker has imprecise Train variant descriptions: 2219:19803 is
+Log, 2219:19911 is active Challenges, and 2281:2071 is completed Challenges.
+2219:20765 is a timed exercise ring, not the completed-workout summary.
+2219:21447 is Preferences; 2219:21547 is Inbox.
+The checklist above uses the live content/source mapping for those entries.
+
