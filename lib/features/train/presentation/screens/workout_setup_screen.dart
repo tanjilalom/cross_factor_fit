@@ -315,7 +315,8 @@ class _WorkoutSetupScreenState extends State<WorkoutSetupScreen> {
                                   ],
                                 ),
                                 Container(
-                                  height: 40,
+                                  constraints:
+                                      const BoxConstraints(minHeight: 40),
                                   padding: const EdgeInsets.all(4.0),
                                   decoration: BoxDecoration(
                                     color: const Color(0xFF141615),
@@ -324,8 +325,7 @@ class _WorkoutSetupScreenState extends State<WorkoutSetupScreen> {
                                       color: const Color(0xFF383838),
                                     ),
                                   ),
-                                  child: Row(
-                                    mainAxisSize: MainAxisSize.min,
+                                  child: Wrap(
                                     children: [
                                       GestureDetector(
                                         onTap: () => setState(
@@ -334,8 +334,8 @@ class _WorkoutSetupScreenState extends State<WorkoutSetupScreen> {
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 18.0,
+                                            vertical: 7,
                                           ),
-                                          alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                             color: _isFemaleVoice
                                                 ? Colors.white
@@ -362,8 +362,8 @@ class _WorkoutSetupScreenState extends State<WorkoutSetupScreen> {
                                         child: Container(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 18.0,
+                                            vertical: 7,
                                           ),
-                                          alignment: Alignment.center,
                                           decoration: BoxDecoration(
                                             color: !_isFemaleVoice
                                                 ? Colors.white

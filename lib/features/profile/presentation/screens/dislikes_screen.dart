@@ -80,14 +80,15 @@ class _DislikesScreenState extends State<DislikesScreen> {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Text(
+                                  Expanded(
+                                      child: Text(
                                     _options[i],
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 16,
                                       fontWeight: FontWeight.w500,
                                     ),
-                                  ),
+                                  )),
                                   Container(
                                     width: 28,
                                     height: 28,
@@ -171,7 +172,9 @@ class _DislikesScreenState extends State<DislikesScreen> {
                           ),
                           const SizedBox(height: 16),
                           GestureDetector(
-                            onTap: () => context.pop(),
+                            onTap: () => context.canPop()
+                                ? context.pop()
+                                : context.go('/profile'),
                             child: Container(
                               width: double.infinity,
                               height: 52,

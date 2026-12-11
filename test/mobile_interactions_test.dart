@@ -1,5 +1,6 @@
 import 'package:cross_factor_fit/app.dart';
 import 'package:cross_factor_fit/core/router/app_router.dart';
+import 'package:cross_factor_fit/core/widgets/figma_bottom_navigation.dart';
 import 'package:cross_factor_fit/features/profile/presentation/controllers/profile_details.dart';
 import 'package:cross_factor_fit/features/recover/presentation/screens/breathing_session_screen.dart';
 import 'package:cross_factor_fit/features/recover/presentation/screens/meditation_session_screen.dart';
@@ -24,6 +25,184 @@ Future<ProviderContainer> openScreen(WidgetTester tester, String route) async {
 
 void main() {
   setUp(() => GoogleFonts.config.allowRuntimeFetching = false);
+
+  testWidgets('Login stays usable with keyboard insets and validates input',
+      (tester) async {
+    final container = await openScreen(tester, '/login');
+    final router = container.read(appRouterProvider);
+    tester.view.viewInsets = const FakeViewPadding(bottom: 220);
+    addTearDown(tester.view.resetViewInsets);
+    final email = find.byType(TextField).first;
+    final password = find.byType(TextField).last;
+    await tester.ensureVisible(email);
+    await tester.enterText(email, 'invalid');
+    await tester.ensureVisible(password);
+    await tester.enterText(password, 'preview123');
+    expect(tester.widget<TextField>(password).obscureText, isTrue);
+    final show = find.byTooltip('Show password');
+    await tester.ensureVisible(show);
+    await tester.tap(show);
+    await tester.pumpAndSettle();
+    expect(tester.widget<TextField>(password).obscureText, isFalse);
+    final login = find.widgetWithText(ElevatedButton, 'Log in');
+    await tester.ensureVisible(login);
+    expect(login.hitTestable(), findsOneWidget);
+    await tester.tap(login);
+    await tester.pump();
+    expect(find.text('Enter a valid email address.'), findsOneWidget);
+    await tester.ensureVisible(email);
+    await tester.enterText(email, 'demo@example.com');
+    await tester.ensureVisible(login);
+    await tester.tap(login);
+    tester.view.resetViewInsets();
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/home');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Bottom tabs switch through the real navigation shell',
+      (tester) async {
+    final container = await openScreen(tester, '/home');
+    final router = container.read(appRouterProvider);
+    final nav = find.byType(FigmaBottomNavigation);
+    for (final tab in ['Fuel', 'Train', 'Recover', 'Profile', 'Home']) {
+      final target = find.descendant(of: nav, matching: find.text(tab));
+      await tester.tap(target);
+      await tester.pumpAndSettle();
+      expect(router.routeInformationProvider.value.uri.path,
+          '/${tab.toLowerCase()}');
+    }
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Signup and verification validate locally before assessment',
+      (tester) async {
+    final container = await openScreen(tester, '/signup');
+    final router = container.read(appRouterProvider);
+    final fields = find.byType(TextField);
+    await tester.ensureVisible(fields.first);
+    await tester.enterText(fields.first, 'demo@example.com');
+    await tester.ensureVisible(fields.last);
+    await tester.enterText(fields.last, 'preview123');
+    final verify = find.widgetWithText(ElevatedButton, 'Verify now');
+    await tester.ensureVisible(verify);
+    await tester.tap(verify);
+    await tester.pumpAndSettle();
+    expect(router.routerDelegate.currentConfiguration.last.matchedLocation,
+        '/verify-email');
+    final create = find.widgetWithText(ElevatedButton, 'Create account');
+    await tester.ensureVisible(create);
+    await tester.tap(create);
+    await tester.pump();
+    expect(find.text('Enter all six digits.'), findsOneWidget);
+    for (var index = 0; index < 6; index++) {
+      await tester.ensureVisible(fields.at(index));
+      await tester.enterText(fields.at(index), '${index + 1}');
+    }
+    await tester.ensureVisible(create);
+    await tester.tap(create);
+    await tester.pumpAndSettle();
+    expect(router.routerDelegate.currentConfiguration.last.matchedLocation,
+        '/questionnaire');
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Every Profile settings entry opens and can return to Profile',
+      (tester) async {
+    final container = await openScreen(tester, '/profile');
+    final router = container.read(appRouterProvider);
+    for (final (label, path) in [
+      ('Macro targets', 'macro-targets'),
+      ('Diet preference', 'diet-preference'),
+      ('Medical restrictions', 'medical-restrictions'),
+      ('Religion & allergies', 'religion-allergies'),
+      ('Dislikes', 'dislikes'),
+      ('Favorite cuisines', 'favorite-cuisines'),
+      ('Cooking skills', 'cooking-skills'),
+      ('Language', 'language'),
+      ('Change password', 'change-password'),
+    ]) {
+      final row = find.text(label);
+      await tester.ensureVisible(row);
+      await tester.tap(row);
+      await tester.pumpAndSettle();
+      expect(router.routerDelegate.currentConfiguration.last.matchedLocation,
+          '/profile/$path');
+      await tester.tap(find.byTooltip('Back'));
+      await tester.pumpAndSettle();
+      expect(router.routerDelegate.currentConfiguration.last.matchedLocation,
+          '/profile');
+    }
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Workout and food searches filter sample results',
+      (tester) async {
+    final container = await openScreen(tester, '/train');
+    final field = find.byType(TextField);
+    await tester.ensureVisible(field);
+    await tester.enterText(field, 'renegade');
+    await tester.pumpAndSettle();
+    expect(find.text('Renegade Core Row & Hold'), findsOneWidget);
+    expect(find.text('High-Cadence Rope & Boxer Step'), findsNothing);
+    final difficulty = find.text('Beginner').first;
+    await tester.ensureVisible(difficulty);
+    await tester.tap(difficulty);
+    await tester.pumpAndSettle();
+    expect(find.text('No matching moves. Try another search or filter.'),
+        findsOneWidget);
+    container.read(appRouterProvider).go('/fuel/search');
+    await tester.pumpAndSettle();
+    await tester.enterText(field, 'no food can match this');
+    await tester.pumpAndSettle();
+    expect(find.text('No matching foods. Try another search.'), findsOneWidget);
+    await tester.enterText(field, '');
+    await tester.pumpAndSettle();
+    expect(find.text('Popular'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Fuel dropdown selection updates and back returns to Fuel',
+      (tester) async {
+    final container = await openScreen(tester, '/fuel');
+    final router = container.read(appRouterProvider);
+    router.push('/fuel/update-diet');
+    await tester.pumpAndSettle();
+    final dropdown = find.byType(DropdownButton<String>).first;
+    await tester.ensureVisible(dropdown);
+    await tester.tap(dropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Maintain weight').last);
+    await tester.pumpAndSettle();
+    expect(tester.widget<DropdownButton<String>>(dropdown).value,
+        'Maintain weight');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(router.routeInformationProvider.value.uri.path, '/fuel');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('Recovery tutorial can close when opened directly',
+      (tester) async {
+    final container = await openScreen(tester, '/recover/tutorial');
+    await tester.tap(find.text('Skip'));
+    await tester.pumpAndSettle();
+    expect(
+        container
+            .read(appRouterProvider)
+            .routeInformationProvider
+            .value
+            .uri
+            .path,
+        '/recover');
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
 
   testWidgets('Onboarding follows the six slides in the implementation plan',
       (tester) async {
@@ -55,6 +234,7 @@ void main() {
     expect(container.read(macroTargetsProvider), [30, 30, 40]);
     container.read(appRouterProvider).go('/profile');
     await tester.pumpAndSettle();
+    expect(find.text('30%, 30%, 40%'), findsOneWidget);
     container.read(appRouterProvider).go('/profile/macro-targets');
     await tester.pumpAndSettle();
     expect(container.read(macroTargetsProvider).reduce((a, b) => a + b), 100);
@@ -124,9 +304,13 @@ void main() {
     await tester.ensureVisible(addNote);
     await tester.tap(addNote);
     await tester.pumpAndSettle();
+    tester.view.viewInsets = const FakeViewPadding(bottom: 220);
+    addTearDown(tester.view.resetViewInsets);
     await tester.enterText(find.byType(TextField).first, 'Feeling rested');
     await tester.ensureVisible(find.text('Save reflection'));
+    expect(find.text('Save reflection').hitTestable(), findsOneWidget);
     await tester.tap(find.text('Save reflection'));
+    tester.view.resetViewInsets();
     await tester.pumpAndSettle();
     await tester.tap(addNote);
     await tester.pumpAndSettle();

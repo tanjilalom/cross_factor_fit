@@ -60,14 +60,15 @@ class _DietPreferenceScreenState extends State<DietPreferenceScreen> {
                             child: Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               children: [
-                                Text(
+                                Expanded(
+                                    child: Text(
                                   _options[i],
                                   style: const TextStyle(
                                     color: Colors.white,
                                     fontSize: 16,
                                     fontWeight: FontWeight.w400,
                                   ),
-                                ),
+                                )),
                                 Container(
                                   width: 24,
                                   height: 24,

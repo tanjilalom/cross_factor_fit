@@ -104,7 +104,7 @@ class AuthVisualFrame extends StatelessWidget {
       );
 }
 
-class AuthVisualField extends StatelessWidget {
+class AuthVisualField extends StatefulWidget {
   const AuthVisualField(
       {super.key,
       required this.label,
@@ -120,23 +120,30 @@ class AuthVisualField extends StatelessWidget {
   final TextInputType keyboard;
 
   @override
+  State<AuthVisualField> createState() => _AuthVisualFieldState();
+}
+
+class _AuthVisualFieldState extends State<AuthVisualField> {
+  bool _showPassword = false;
+
+  @override
   Widget build(BuildContext context) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(label,
+          Text(widget.label,
               style: GoogleFonts.outfit(
                   color: Colors.white,
                   fontSize: 14,
                   height: 20 / 14,
                   fontWeight: FontWeight.w500)),
           const SizedBox(height: 12),
-          SizedBox(
-              height: 42,
+          ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 42),
               child: TextField(
-                controller: controller,
-                keyboardType: keyboard,
-                obscureText: obscure,
-                onChanged: onChanged,
+                controller: widget.controller,
+                keyboardType: widget.keyboard,
+                obscureText: widget.obscure && !_showPassword,
+                onChanged: widget.onChanged,
                 cursorColor: Colors.black,
                 style: GoogleFonts.outfit(
                     color: Colors.black,
@@ -144,7 +151,21 @@ class AuthVisualField extends StatelessWidget {
                     height: 1.5,
                     fontWeight: FontWeight.w500),
                 decoration: InputDecoration(
-                  hintText: hint,
+                  hintText: widget.hint,
+                  suffixIcon: widget.obscure
+                      ? IconButton(
+                          tooltip:
+                              _showPassword ? 'Hide password' : 'Show password',
+                          onPressed: () =>
+                              setState(() => _showPassword = !_showPassword),
+                          icon: Icon(
+                            _showPassword
+                                ? Icons.visibility_off_outlined
+                                : Icons.visibility_outlined,
+                            color: Colors.black87,
+                          ),
+                        )
+                      : null,
                   hintStyle: GoogleFonts.outfit(
                       color: Colors.black,
                       fontSize: 16,

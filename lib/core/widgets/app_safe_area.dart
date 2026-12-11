@@ -21,9 +21,19 @@ class AppSafeArea extends StatelessWidget {
     return SafeArea(
       bottom: bottom,
       minimum: EdgeInsets.only(top: 50, bottom: bottom ? 26 : 0),
-      child: illustration
-          ? Stack(children: [const SneakerBackgroundGraphic(), child])
-          : child,
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 600),
+          child: SizedBox.expand(
+            child: illustration
+                ? Stack(
+                    fit: StackFit.expand,
+                    children: [const SneakerBackgroundGraphic(), child],
+                  )
+                : child,
+          ),
+        ),
+      ),
     );
   }
 }

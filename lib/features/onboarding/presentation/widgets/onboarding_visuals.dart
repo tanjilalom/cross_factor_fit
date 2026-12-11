@@ -79,12 +79,16 @@ class OnboardingNutritionCard extends StatelessWidget {
                       Text('Today · 4 meals logged',
                           style: onboardingBody(12, color: _muted, line: 18)),
                     ])),
-                Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                  Text('1,640',
-                      style: onboardingBody(18,
-                          weight: FontWeight.w500, line: 26)),
-                  Text('of 2,100 kcal', style: onboardingBody(12, line: 18)),
-                ]),
+                Flexible(
+                    child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                      Text('1,640',
+                          style: onboardingBody(18,
+                              weight: FontWeight.w500, line: 26)),
+                      Text('of 2,100 kcal',
+                          style: onboardingBody(12, line: 18)),
+                    ])),
               ])),
           const SizedBox(height: 16),
           _macro('Protein', '62 / 120 g', .517, _coral, low: true),

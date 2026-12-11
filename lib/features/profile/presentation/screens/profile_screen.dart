@@ -16,6 +16,7 @@ class ProfileScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final profile = ref.watch(profileDetailsProvider);
+    final macros = ref.watch(macroTargetsProvider);
     return Scaffold(
       backgroundColor: Colors.black,
       body: AppSafeArea(
@@ -321,7 +322,7 @@ class ProfileScreen extends ConsumerWidget {
                       context,
                       icon: Icons.pie_chart_outline_rounded,
                       title: 'Macro targets',
-                      trailing: '20%, 25%, 55%',
+                      trailing: macros.map((value) => '$value%').join(', '),
                       route: '/profile/macro-targets',
                       showDivider: true,
                     ),

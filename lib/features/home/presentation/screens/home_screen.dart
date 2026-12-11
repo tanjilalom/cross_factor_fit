@@ -983,14 +983,16 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               size: 17,
             ),
             const SizedBox(width: 4),
-            Text(
+            Flexible(
+                child: Text(
               label,
+              textAlign: TextAlign.center,
               style: GoogleFonts.outfit(
                 color: Colors.white,
                 fontSize: 14,
                 fontWeight: FontWeight.w600,
               ),
-            ),
+            )),
           ],
         ),
       ),

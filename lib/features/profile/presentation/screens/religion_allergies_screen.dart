@@ -249,7 +249,8 @@ class _ReligionAllergiesScreenState extends State<ReligionAllergiesScreen> {
 
               // Save Button
               GestureDetector(
-                onTap: () => context.pop(),
+                onTap: () =>
+                    context.canPop() ? context.pop() : context.go('/profile'),
                 child: Container(
                   width: double.infinity,
                   height: 54,

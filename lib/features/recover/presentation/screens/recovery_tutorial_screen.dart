@@ -56,7 +56,15 @@ class _RecoveryTutorialScreenState extends State<RecoveryTutorialScreen> {
     if (_step < _steps.length - 1) {
       setState(() => _step++);
     } else {
+      _close();
+    }
+  }
+
+  void _close() {
+    if (context.canPop()) {
       context.pop();
+    } else {
+      context.go('/recover');
     }
   }
 
@@ -90,7 +98,7 @@ class _RecoveryTutorialScreenState extends State<RecoveryTutorialScreen> {
             }),
           ),
           GestureDetector(
-            onTap: () => context.pop(),
+            onTap: _close,
             child: const Text(
               'Skip',
               style: TextStyle(

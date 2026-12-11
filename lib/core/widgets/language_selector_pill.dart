@@ -15,6 +15,9 @@ class LanguageSelectorPill extends StatelessWidget {
   void _showLanguageSelector(BuildContext context) {
     showModalBottomSheet(
       context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      useRootNavigator: true,
       backgroundColor: const Color(0xFF000000),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24.0)),
@@ -28,7 +31,7 @@ class LanguageSelectorPill extends StatelessWidget {
         ];
 
         return SafeArea(
-          child: Padding(
+          child: SingleChildScrollView(
             padding:
                 const EdgeInsets.symmetric(horizontal: 20.0, vertical: 24.0),
             child: Column(
@@ -38,15 +41,18 @@ class LanguageSelectorPill extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text(
-                      'Select Language',
-                      style: TextStyle(
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                    const Expanded(
+                      child: Text(
+                        'Select Language',
+                        style: TextStyle(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.white,
+                        ),
                       ),
                     ),
                     IconButton(
+                      tooltip: 'Close language selector',
                       icon: const AppIcon(Icons.close, color: Colors.white70),
                       onPressed: () => Navigator.pop(context),
                     ),

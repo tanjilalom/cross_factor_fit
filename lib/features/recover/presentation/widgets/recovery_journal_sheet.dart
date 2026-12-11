@@ -19,6 +19,8 @@ class RecoveryJournalSheet extends StatefulWidget {
       showModalBottomSheet<RecoveryReflection>(
         context: context,
         isScrollControlled: true,
+        useSafeArea: true,
+        useRootNavigator: true,
         showDragHandle: true,
         backgroundColor: const Color(0xFF181818),
         builder: (context) => RecoveryJournalSheet(entry: entry),

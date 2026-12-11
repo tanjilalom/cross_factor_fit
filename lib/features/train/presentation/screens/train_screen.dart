@@ -29,6 +29,7 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
   // Workouts tab filters
   String _selectedCategory = 'All';
   String _selectedDifficulty = 'Any';
+  final _moveSearchController = TextEditingController();
 
   // Log tab filters
   String _selectedLogFilter = 'All';
@@ -40,30 +41,46 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
   static const List<Map<String, String>> _moves = [
     {
       'title': 'Barbell Back Squat & Pulse',
+      'category': 'Strength',
+      'difficulty': 'Intense',
       'subtitle': '3×10 · Intense · ~144 kcal',
       'img': 'assets/images/figma/img_9906fb94de60.png',
     },
     {
       'title': 'Explosive Tempo Push-Ups',
+      'category': 'Strength',
+      'difficulty': 'Moderate',
       'subtitle': '3×12 · Moderate · ~108 kcal',
       'img': 'assets/images/figma/img_c2a096977631.png',
     },
     {
       'title': 'High-Cadence Rope & Boxer Step',
+      'category': 'HIIT',
+      'difficulty': 'Intense',
       'subtitle': '4×20 · Intense · ~248 kcal',
       'img': 'assets/images/figma/img_5a4b304e10d0.png',
     },
     {
       'title': 'Renegade Core Row & Hold',
+      'category': 'Core',
+      'difficulty': 'Moderate',
       'subtitle': '3×10 · Moderate · ~120 kcal',
       'img': 'assets/images/figma/img_4ed9b797cba0.png',
     },
     {
       'title': 'Thoracic & Hip Recovery Flow',
+      'category': 'Recovery',
+      'difficulty': 'Beginner',
       'subtitle': '2×8 · Beginner · ~44 kcal',
       'img': 'assets/images/figma/img_e039f934bd45.png',
     },
   ];
+
+  @override
+  void dispose() {
+    _moveSearchController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -234,6 +251,18 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
 
   /// Tab 1: Workouts (`2219:19647`)
   Widget _buildWorkoutsTab() {
+    final query = _moveSearchController.text.trim().toLowerCase();
+    final matchingMoves = _moves.where((move) {
+      final category = _selectedCategory;
+      final matchesCategory = category == 'All' ||
+          move['category'] == category ||
+          (category == 'Full Body' &&
+              (move['category'] == 'Strength' || move['category'] == 'HIIT'));
+      return matchesCategory &&
+          (_selectedDifficulty == 'Any' ||
+              move['difficulty'] == _selectedDifficulty) &&
+          move['title']!.toLowerCase().contains(query);
+    }).toList();
     final categories = [
       'All',
       'Full Body',
@@ -340,6 +369,8 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
               const SizedBox(width: 8),
               Expanded(
                 child: TextField(
+                  controller: _moveSearchController,
+                  onChanged: (_) => setState(() {}),
                   style: GoogleFonts.outfit(
                     color: Colors.white,
                     fontSize: 14,
@@ -490,8 +521,12 @@ class _TrainScreenState extends ConsumerState<TrainScreen> {
         ),
         const SizedBox(height: 20),
 
-        // 5 Move Cards
-        ..._moves.map((move) {
+        if (matchingMoves.isEmpty)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 16),
+            child: Text('No matching moves. Try another search or filter.'),
+          ),
+        ...matchingMoves.map((move) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 12.0),
             child: InkWell(

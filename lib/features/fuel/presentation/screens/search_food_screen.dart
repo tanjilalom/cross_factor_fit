@@ -158,15 +158,21 @@ class _SearchFoodScreenState extends State<SearchFoodScreen> {
               ),
               const SizedBox(height: 20),
 
-              const Text(
-                'Popular',
-                style: TextStyle(
+              Text(
+                query.isEmpty ? 'Popular' : 'Search results',
+                style: const TextStyle(
                   color: Colors.white,
                   fontSize: 13,
                   fontWeight: FontWeight.w500,
                 ),
               ),
               const SizedBox(height: 0),
+
+              if (items.isEmpty)
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 16),
+                  child: Text('No matching foods. Try another search.'),
+                ),
 
               // Food Items List
               ...items.map((food) {
@@ -214,14 +220,15 @@ class _SearchFoodScreenState extends State<SearchFoodScreen> {
                                     ),
                                   ),
                                   const SizedBox(width: 8),
-                                  Text(
+                                  Flexible(
+                                      child: Text(
                                     food['kcal']!,
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 15,
                                       fontWeight: FontWeight.w500,
                                     ),
-                                  ),
+                                  )),
                                 ],
                               ),
                               const SizedBox(height: 6),
@@ -237,7 +244,9 @@ class _SearchFoodScreenState extends State<SearchFoodScreen> {
                         ),
                         const SizedBox(width: 12),
                         GestureDetector(
-                          onTap: () => context.pop(),
+                          onTap: () => context.canPop()
+                              ? context.pop()
+                              : context.go('/fuel'),
                           child: Container(
                             width: 34,
                             height: 34,

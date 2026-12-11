@@ -162,7 +162,8 @@ class _ProfileGoalsScreenState extends State<ProfileGoalsScreen> {
                               ),
                             ),
                           ),
-                          Column(
+                          Flexible(
+                              child: Column(
                             children: [
                               Text(
                                 '$_targetLb',
@@ -183,7 +184,7 @@ class _ProfileGoalsScreenState extends State<ProfileGoalsScreen> {
                                 ),
                               ),
                             ],
-                          ),
+                          )),
                           GestureDetector(
                             onTap: () => setState(() => _targetLb++),
                             child: Container(
@@ -306,7 +307,8 @@ class _ProfileGoalsScreenState extends State<ProfileGoalsScreen> {
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 8, 16, 20),
               child: GestureDetector(
-                onTap: () => context.pop(),
+                onTap: () =>
+                    context.canPop() ? context.pop() : context.go('/profile'),
                 child: Container(
                   width: double.infinity,
                   height: 54,
@@ -342,14 +344,15 @@ class _ProfileGoalsScreenState extends State<ProfileGoalsScreen> {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(
+          Expanded(
+              child: Text(
             label,
             style: const TextStyle(
               color: Colors.white,
               fontSize: 16,
               fontWeight: FontWeight.w500,
             ),
-          ),
+          )),
           if (checked)
             const AppIcon(Icons.check, color: Colors.white, size: 18)
           else if (trailingText != null)

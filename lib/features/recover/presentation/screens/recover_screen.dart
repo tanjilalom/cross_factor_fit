@@ -284,19 +284,20 @@ class _RecoverScreenState extends State<RecoverScreen> {
                       ),
                     ),
                     Container(
-                      height: 36,
+                      constraints: const BoxConstraints(minHeight: 36),
                       padding: const EdgeInsets.all(3),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Row(
+                      child: Wrap(
                         children: [
                           GestureDetector(
                             onTap: () => setState(() => _isMorning = true),
                             child: Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 14,
+                                vertical: 6,
                               ),
                               decoration: BoxDecoration(
                                 color: _isMorning
@@ -304,7 +305,6 @@ class _RecoverScreenState extends State<RecoverScreen> {
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(17),
                               ),
-                              alignment: Alignment.center,
                               child: Text(
                                 'Morning',
                                 style: TextStyle(
@@ -321,6 +321,7 @@ class _RecoverScreenState extends State<RecoverScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 14,
+                                vertical: 6,
                               ),
                               decoration: BoxDecoration(
                                 color: !_isMorning
@@ -328,7 +329,6 @@ class _RecoverScreenState extends State<RecoverScreen> {
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(17),
                               ),
-                              alignment: Alignment.center,
                               child: Text(
                                 'Evening',
                                 style: TextStyle(
@@ -648,14 +648,15 @@ class _RecoverScreenState extends State<RecoverScreen> {
                           children: [
                             AppIcon(Icons.add, color: Colors.black, size: 18),
                             SizedBox(width: 6),
-                            Text(
+                            Flexible(
+                                child: Text(
                               'Add sleep hours',
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 13.5,
                                 fontWeight: FontWeight.w700,
                               ),
-                            ),
+                            )),
                           ],
                         ),
                       ),
@@ -953,13 +954,13 @@ class _RecoverScreenState extends State<RecoverScreen> {
                       ),
                     ),
                     Container(
-                      height: 36,
+                      constraints: const BoxConstraints(minHeight: 36),
                       padding: const EdgeInsets.all(3),
                       decoration: BoxDecoration(
                         color: Colors.white,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: Row(
+                      child: Wrap(
                         children: ['Sleep', 'Mood', 'Mindful'].map((tab) {
                           final selected = _selectedWeekTab == tab;
                           return GestureDetector(
@@ -967,6 +968,7 @@ class _RecoverScreenState extends State<RecoverScreen> {
                             child: Container(
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 12,
+                                vertical: 6,
                               ),
                               decoration: BoxDecoration(
                                 color: selected
@@ -974,7 +976,6 @@ class _RecoverScreenState extends State<RecoverScreen> {
                                     : Colors.transparent,
                                 borderRadius: BorderRadius.circular(17),
                               ),
-                              alignment: Alignment.center,
                               child: Text(
                                 tab,
                                 style: TextStyle(
@@ -1296,7 +1297,8 @@ class _RecoverScreenState extends State<RecoverScreen> {
           });
         },
         child: Container(
-          height: 68,
+          constraints: const BoxConstraints(minHeight: 68),
+          padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(
             color: active ? Colors.white : const Color(0xFF222222),
             borderRadius: BorderRadius.circular(14),
@@ -1315,6 +1317,7 @@ class _RecoverScreenState extends State<RecoverScreen> {
               const SizedBox(height: 6),
               Text(
                 label,
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: active ? Colors.black : const Color(0xFF9E9E9E),
                   fontSize: 11.5,

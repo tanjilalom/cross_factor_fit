@@ -339,7 +339,9 @@ class _UpdateDietPlanScreenState extends State<UpdateDietPlanScreen> {
                 children: [
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => context.pop(),
+                      onTap: () => context.canPop()
+                          ? context.pop()
+                          : context.go('/fuel'),
                       child: Container(
                         height: 54,
                         decoration: BoxDecoration(
@@ -362,7 +364,9 @@ class _UpdateDietPlanScreenState extends State<UpdateDietPlanScreen> {
                   const SizedBox(width: 14),
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => context.pop(),
+                      onTap: () => context.canPop()
+                          ? context.pop()
+                          : context.go('/fuel'),
                       child: Container(
                         height: 54,
                         decoration: BoxDecoration(
@@ -378,14 +382,16 @@ class _UpdateDietPlanScreenState extends State<UpdateDietPlanScreen> {
                               size: 18,
                             ),
                             SizedBox(width: 8),
-                            Text(
+                            Flexible(
+                                child: Text(
                               'Update',
+                              textAlign: TextAlign.center,
                               style: TextStyle(
                                 color: Colors.black,
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,
                               ),
-                            ),
+                            )),
                           ],
                         ),
                       ),

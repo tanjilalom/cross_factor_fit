@@ -239,14 +239,15 @@ class OnboardingStepScannedView extends StatelessWidget {
             ),
           ),
         ),
-        Text(
+        Flexible(
+            child: Text(
           pct,
           style: GoogleFonts.outfit(
             color: Colors.black,
             fontSize: 14,
             fontWeight: FontWeight.w600,
           ),
-        ),
+        )),
       ],
     );
   }

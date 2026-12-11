@@ -63,7 +63,14 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   String get _currentOtp => _controllers.map((c) => c.text).join();
 
   void _onCreateAccount() {
-    if (!RegExp(r'^\d{6}$').hasMatch(_currentOtp)) return;
+    if (!RegExp(r'^\d{6}$').hasMatch(_currentOtp)) {
+      ScaffoldMessenger.of(context)
+        ..hideCurrentSnackBar()
+        ..showSnackBar(
+          const SnackBar(content: Text('Enter all six digits.')),
+        );
+      return;
+    }
     // UI prototype: server verification must be added before production use.
     context.push('/questionnaire');
   }
@@ -71,8 +78,9 @@ class _VerifyEmailScreenState extends State<VerifyEmailScreen> {
   @override
   Widget build(BuildContext context) => AuthVisualFrame(
         overline: 'Verify your email',
-        title: 'Check your inbox',
-        subtitle: 'We sent a 6-digit code to ${widget.email}',
+        title: 'Enter verification code',
+        subtitle:
+            'Use any six digits to preview verification for ${widget.email}.',
         subtitleGap: 12,
         language: _selectedLanguage,
         onLanguageChanged: (v) => setState(() => _selectedLanguage = v),

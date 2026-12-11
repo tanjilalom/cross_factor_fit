@@ -45,7 +45,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     if (!validateAuthInput(context, email: _emailController.text)) return;
     ScaffoldMessenger.of(context).showSnackBar(
       const SnackBar(
-        content: Text('Password reset link sent to your email.'),
+        content: Text('Email delivery is unavailable in this preview.'),
         behavior: SnackBarBehavior.floating,
       ),
     );
@@ -56,7 +56,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) => AuthVisualFrame(
         overline: 'Reset password',
         title: 'Having trouble remembering your password?',
-        subtitle: "Enter your email and we'll send you a link to reset it.",
+        subtitle: 'Enter your email to preview the password reset flow.',
         subtitleGap: 12,
         language: _selectedLanguage,
         onLanguageChanged: (v) => setState(() => _selectedLanguage = v),

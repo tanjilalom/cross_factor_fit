@@ -16,19 +16,22 @@ class FigmaBackBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) =>
       Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        GestureDetector(
-            onTap: onBack ??
-                () => context.canPop() ? context.pop() : context.go(fallback),
-            child: Container(
-                width: 40,
-                height: 40,
-                decoration: BoxDecoration(
-                    color: const Color(0xFF222222),
-                    shape: BoxShape.circle,
-                    border:
-                        Border.all(color: const Color(0x408D8D8D), width: .5)),
-                child: const Center(
-                    child: FigmaIcon('chevron_left', color: Colors.white)))),
+        Tooltip(
+          message: 'Back',
+          child: GestureDetector(
+              onTap: onBack ??
+                  () => context.canPop() ? context.pop() : context.go(fallback),
+              child: Container(
+                  width: 40,
+                  height: 40,
+                  decoration: BoxDecoration(
+                      color: const Color(0xFF222222),
+                      shape: BoxShape.circle,
+                      border: Border.all(
+                          color: const Color(0x408D8D8D), width: .5)),
+                  child: const Center(
+                      child: FigmaIcon('chevron_left', color: Colors.white)))),
+        ),
         Row(mainAxisSize: MainAxisSize.min, children: [
           if (streak)
             Container(
@@ -50,12 +53,15 @@ class FigmaBackBar extends StatelessWidget {
                           fontWeight: FontWeight.w500))
                 ])),
           if (notifications)
-            GestureDetector(
-                onTap: () => context.push('/notifications'),
-                child: const SizedBox(
-                    width: 32,
-                    height: 32,
-                    child: Center(child: FigmaIcon('bell')))),
+            Tooltip(
+              message: 'Notifications',
+              child: GestureDetector(
+                  onTap: () => context.push('/notifications'),
+                  child: const SizedBox(
+                      width: 32,
+                      height: 32,
+                      child: Center(child: FigmaIcon('bell')))),
+            ),
           const SizedBox(width: 8),
           GestureDetector(
               onTap: () => context.push('/subscription'),

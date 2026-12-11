@@ -71,7 +71,8 @@ class _FuelScreenState extends State<FuelScreen> {
                       child: GestureDetector(
                         onTap: () => setState(() => _selectedDayIndex = i),
                         child: Container(
-                          height: 68,
+                          constraints: const BoxConstraints(minHeight: 68),
+                          padding: const EdgeInsets.symmetric(vertical: 4),
                           decoration: BoxDecoration(
                             color: isDark
                                 ? const Color(0xFF222222)
@@ -86,6 +87,7 @@ class _FuelScreenState extends State<FuelScreen> {
                             children: [
                               Text(
                                 d['day'] as String,
+                                maxLines: 1,
                                 style: TextStyle(
                                   color: isDark
                                       ? const Color(0xFFB0B0B0)
@@ -97,6 +99,7 @@ class _FuelScreenState extends State<FuelScreen> {
                               const SizedBox(height: 4),
                               Text(
                                 d['num'] as String,
+                                maxLines: 1,
                                 style: TextStyle(
                                   color: isDark ? Colors.white : Colors.black,
                                   fontSize: 15,
@@ -150,28 +153,30 @@ class _FuelScreenState extends State<FuelScreen> {
                                   progress: _isLocked ? 0.0 : 0.28,
                                 ),
                               ),
-                              const Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    '1,440',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 16,
-                                      height: 1.5,
-                                      fontWeight: FontWeight.w500,
-                                    ),
-                                  ),
-                                  SizedBox(height: 2),
-                                  Text(
-                                    'kcal left',
-                                    style: TextStyle(
-                                      color: Color(0xFF9E9E9E),
-                                      fontSize: 11,
-                                    ),
-                                  ),
-                                ],
-                              ),
+                              const FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Text(
+                                        '1,440',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 16,
+                                          height: 1.5,
+                                          fontWeight: FontWeight.w500,
+                                        ),
+                                      ),
+                                      SizedBox(height: 2),
+                                      Text(
+                                        'kcal left',
+                                        style: TextStyle(
+                                          color: Color(0xFF9E9E9E),
+                                          fontSize: 11,
+                                        ),
+                                      ),
+                                    ],
+                                  )),
                             ],
                           ),
                         ),
@@ -449,8 +454,10 @@ class _FuelScreenState extends State<FuelScreen> {
                 const SizedBox(height: 20),
 
                 // Targets Section
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                const Wrap(
+                  alignment: WrapAlignment.spaceBetween,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  spacing: 8,
                   children: [
                     Text(
                       'Targets',
@@ -461,6 +468,7 @@ class _FuelScreenState extends State<FuelScreen> {
                       ),
                     ),
                     Row(
+                      mainAxisSize: MainAxisSize.min,
                       children: [
                         AppIcon(
                           Icons.auto_awesome_outlined,
@@ -1383,8 +1391,9 @@ class _FuelScreenState extends State<FuelScreen> {
                       const SizedBox(height: 14),
 
                       // Logged Breakfast Item
-                      const Row(
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      const Wrap(
+                        alignment: WrapAlignment.spaceBetween,
+                        spacing: 8,
                         children: [
                           Text(
                             'Breakfast',

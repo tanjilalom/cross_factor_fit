@@ -70,10 +70,18 @@ class RecipeDetailScreen extends StatelessWidget {
                       child: const Row(
                         mainAxisAlignment: MainAxisAlignment.spaceAround,
                         children: [
-                          _RecipeMacroStat(value: '450', label: 'kcal'),
-                          _RecipeMacroStat(value: '22g', label: 'Protein'),
-                          _RecipeMacroStat(value: '68g', label: 'Carbs'),
-                          _RecipeMacroStat(value: '9g', label: 'Fat'),
+                          Expanded(
+                              child: _RecipeMacroStat(
+                                  value: '450', label: 'kcal')),
+                          Expanded(
+                              child: _RecipeMacroStat(
+                                  value: '22g', label: 'Protein')),
+                          Expanded(
+                              child: _RecipeMacroStat(
+                                  value: '68g', label: 'Carbs')),
+                          Expanded(
+                              child:
+                                  _RecipeMacroStat(value: '9g', label: 'Fat')),
                         ],
                       ),
                     ),
@@ -128,7 +136,9 @@ class RecipeDetailScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => context.pop(),
+                      onTap: () => context.canPop()
+                          ? context.pop()
+                          : context.go('/fuel'),
                       child: Container(
                         height: 54,
                         decoration: BoxDecoration(
@@ -151,7 +161,9 @@ class RecipeDetailScreen extends StatelessWidget {
                   const SizedBox(width: 14),
                   Expanded(
                     child: GestureDetector(
-                      onTap: () => context.pop(),
+                      onTap: () => context.canPop()
+                          ? context.pop()
+                          : context.go('/fuel'),
                       child: Container(
                         height: 54,
                         decoration: BoxDecoration(
